@@ -127,7 +127,6 @@ chambre: On la range, on y dort, ou on y vote des lois.
 cheminée: L'entrée des artistes, le 24 décembre.
 clé: Elle ouvre, elle ferme, et on la cherche partout.
 douche: Écossaise, elle surprend.
-échelle: Passer dessous porte malheur.
 escalier: On y trouve toujours la bonne réponse trop tard.
 étage: Plus il est élevé, plus les courses sont lourdes.
 fauteuil: On gagne dedans quand la victoire est facile.
@@ -145,8 +144,6 @@ meuble: Il arrive à plat, avec une vis en trop.
 miroir: Il réfléchit sans penser.
 mur: Il a des oreilles.
 oreiller: Il connaît toutes les confidences.
-outil: Le mauvais ouvrier lui en veut.
-panier: On y met ses achats, ou un ballon.
 parfum: On le porte sans qu'il pèse.
 placard: On y cache des squelettes, ou un amant.
 plafond: L'araignée s'y promène la tête en bas.

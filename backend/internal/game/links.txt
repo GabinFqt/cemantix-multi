@@ -124,7 +124,6 @@ chambre: lit dormir hôtel nuit oreiller / maison armoire enfant ranger rideau a
 cheminée: feu bois fumée toit bûche / salon noël hiver chaleur cendre ramoneur braise maison
 clé: serrure porte ouvrir fermer trousseau / cadenas voiture maison secret musique perdre serrurier coffre
 douche: eau savon bain serviette robinet / shampooing chaude mousse matin froide laver chanter
-échelle: monter barreau pompier toit grimper / escabeau hauteur bois mur peintre carte chat corde
 escalier: marche monter descendre rampe étage / colimaçon ascenseur palier maison tomber cave immeuble tapis
 étage: immeuble ascenseur escalier appartement monter / haut maison rez-de-chaussée hôtel bas palier voisin
 fauteuil: salon assis confortable canapé roulant / cuir lire bureau meuble coussin théâtre repos grand-père
@@ -142,8 +141,6 @@ meuble: armoire bois table chaise commode / tiroir salon étagère menuisier mai
 miroir: reflet glace visage image vitre / salle maquillage beauté briser reine rétroviseur coiffer malheur
 mur: brique maison béton pierre peinture / maçon plafond berlin clôture papier tableau escalade oreille
 oreiller: lit dormir tête plume taie / couette nuit matelas chambre moelleux bataille couverture sommeil
-outil: marteau tournevis scie bricolage pince / clé boîte réparer artisan pelle atelier perceuse travail
-panier: osier marché courses basket pique-nique / pomme fruit champignon ballon chien oeuf anse provisions
 parfum: odeur flacon fleur sentir eau / rose femme vanille luxe nez grasse glace cadeau
 placard: ranger cuisine balai porte vaisselle / armoire étagère vêtement caché squelette tiroir maison
 plafond: mur lustre haut peinture sol / chambre fissure araignée toit lampe pièce chapelle
