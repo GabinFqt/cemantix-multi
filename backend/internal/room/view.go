@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"encoding/json"
 	"log"
+	"slices"
 
 	"cemantix/internal/game"
 )
@@ -71,7 +72,7 @@ type result struct {
 	Seconds int          `json:"seconds"`
 	Closest []game.Score `json:"closest"`
 	Boards  []board      `json:"boards"`
-	Hints   int          `json:"hints"`
+	Hints   int          `json:"hints,omitempty"` // that the winner got
 	Awards  []award      `json:"awards"`
 }
 
@@ -87,10 +88,11 @@ func (r *Room) newResult(winner *Player) *result {
 	res := &result{
 		Secret: r.puzzle.Secret, Closest: r.puzzle.Closest,
 		Seconds: int(r.now().Sub(r.started).Seconds()), Boards: []board{},
-		Hints: r.given, Awards: r.awards(),
+		Awards: r.awards(),
 	}
 	if winner != nil {
 		res.Winner, res.Name, res.Tries = winner.ID, winner.name, len(winner.tries)
+		res.Hints = len(winner.words) + len(r.shared)
 	}
 	for _, p := range r.players {
 		best := p.tries
@@ -107,7 +109,7 @@ func (r *Room) newResult(winner *Player) *result {
 func (r *Room) broadcast() {
 	base := view{Type: "state", Code: r.Code, Phase: r.phase, Result: r.result, Pace: r.pace}
 	if r.phase == Playing {
-		base.Hints, base.News = r.hints[:r.given], r.news
+		base.News = r.news
 		if due, ok := r.nextHint(); ok {
 			base.HintMs = max(1, due.Sub(r.now()).Milliseconds())
 		}
@@ -130,6 +132,7 @@ func (r *Room) broadcast() {
 		v.You, v.Acked = p.ID, p.acked
 		if r.phase == Playing {
 			v.Tries, v.Last = p.tries, p.last
+			v.Hints = slices.Concat(p.words, r.shared)
 		}
 		message, err := json.Marshal(v)
 		if err != nil {

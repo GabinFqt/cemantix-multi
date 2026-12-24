@@ -1,0 +1,597 @@
+# Une devinette par mot de secrets.txt, donnée en dernier indice. Un mot sans
+# devinette donne sa première lettre à la place.
+
+# Animaux
+abeille: Elle danse pour indiquer le chemin des fleurs.
+agneau: Doux comme lui, on ne fait pas mieux.
+aigle: De là-haut, rien n'échappe à son regard.
+animal: Toi aussi tu en es un, mais tu n'aimes pas qu'on te le dise.
+araignée: Elle tisse sans aiguille et dîne sur son ouvrage.
+canard: Il boite à terre, glisse sur l'eau, et se lit parfois dans le métro.
+chameau: Deux bosses, et aucune envie de skier.
+chat: Il a sept vies et passe la plupart à dormir.
+cheval: On le monte sans escalier.
+chèvre: Celle de Monsieur Seguin voulait voir la montagne.
+chien: Son humeur se lit derrière lui.
+cochon: Le premier logeait dans la paille, et ça s'est mal fini.
+crabe: Il a toujours l'air d'éviter quelqu'un.
+crapaud: Un baiser, et il devient peut-être quelqu'un.
+dragon: Il n'a jamais besoin de briquet.
+éléphant: Il trompe énormément.
+fourmi: Elle n'est pas prêteuse, c'est là son moindre défaut.
+grenouille: Elle voulut se faire aussi grosse que le bœuf.
+insecte: Six pattes, et rarement invité.
+lapin: On en pose un quand on ne vient pas.
+lion: Roi sans couronne, mais bien coiffé.
+loup: Quand on parle de lui, on en voit la queue.
+mouche: On ne lui ferait pas de mal, et pourtant elle agace.
+mouton: On le compte sans jamais finir.
+oiseau: Il a des plumes mais n'écrit pas.
+ours: Il dort tout l'hiver, et on ne vend pas sa peau trop tôt.
+papillon: Il a commencé sa vie en rampant.
+pigeon: Il occupe les places, et on le plume facilement.
+poisson: Le premier avril, il se porte dans le dos.
+poule: Avec des dents, elle rendrait tout possible.
+poulet: Il finit la semaine au four, le dimanche.
+renard: Il flatte les corbeaux quand il a faim.
+requin: On entend deux notes de musique, et on sort de l'eau.
+rat: Il quitte le navire le premier.
+serpent: Il siffle sur vos têtes.
+singe: Il fait des grimaces et connaît bien les branches.
+souris: L'une aime le gruyère, l'autre a deux boutons.
+taureau: Il voit rouge, à ce qu'on dit.
+tigre: Il porte des rayures, mais il n'est pas marin.
+tortue: Elle part à point et ne quitte jamais la maison.
+vache: Elle regarde passer les trains.
+veau: Il pleure, paraît-il, comme personne.
+dauphin: Héritier du trône ou acrobate marin.
+baleine: Elle a hébergé Jonas, et tient les parapluies.
+girafe: Un mal de gorge, chez elle, dure longtemps.
+hérisson: Pour les câlins, il faut du courage.
+écureuil: Il cache ses économies et oublie où.
+
+# À table
+assiette: Ne pas être dedans, c'est se sentir mal.
+beurre: On ne peut pas l'avoir et garder aussi l'argent.
+biscuit: Il a peur du thé, il y ramollit.
+bière: Elle mousse au bar, mais on y repose aussi pour toujours.
+boisson: Elle se prend avec ou sans glaçons.
+bonbon: Il fait la fortune des dentistes.
+boulanger: Il se lève quand tu te couches, et travaille dans le pétrin.
+café: On le boit, ou bien on s'y assoit.
+champagne: Son bouchon saute de joie aux grandes occasions.
+champignon: Il porte un chapeau en forêt, et fait grandir Mario.
+chocolat: En tablette, il fait fondre. En tablettes aussi.
+citron: Il fait grimacer, et on le presse quand même.
+confiture: Moins on en a, plus on l'étale.
+couteau: Il coupe la parole à la fourchette.
+crème: La meilleure des personnes, ou le dessus du lait.
+crêpe: Elle ne vole qu'une fois par an, une pièce dans l'autre main.
+cuillère: Elle remue tout, et ne reste pas dans la tasse.
+cuisine: C'est là que finissent toutes les fêtes.
+cuisinier: Trop nombreux, ils gâtent la sauce.
+déjeuner: Petit le matin, il devient grand à midi.
+dessert: Il y a toujours de la place pour lui.
+dîner: Aux chandelles, il devient romantique.
+farine: Le meunier en a jusque dans les cheveux.
+fourchette: Elle a des dents mais ne mange rien.
+fromage: Plus il a de trous, moins il y en a.
+fruit: Celui qui était défendu a coûté cher.
+gâteau: On souffle dessus avant de le partager.
+glace: Elle fond en été, ou te regarde le matin.
+goûter: C'est l'heure préférée des écoliers.
+huile: En jeter sur le feu n'arrange rien.
+jambon: Il va avec le beurre, entre deux tranches.
+lait: On surveille la casserole, et il en profite pour se sauver.
+légume: Les enfants le trient au bord du plat.
+miel: C'est tout sucre, et tout le reste aussi.
+moutarde: Elle monte au nez, surtout à Dijon.
+oeuf: Était-il là avant la poule ?
+oignon: Il fait pleurer sans rien dire de triste.
+orange: Bleue, comme la Terre, selon Éluard.
+pain: Quand il est long, on peut manquer de patience.
+pâte: On y met la main pour aider.
+pizza: Un disque qui ne se joue pas, mais s'appelle « quatre saisons ».
+poivre: Il fait éternuer et vit avec son meilleur ami blanc.
+pomme: Elle est tombée devant Newton et a coûté cher à Blanche-Neige.
+recette: La grand-mère la garde secrète, le commerçant la compte le soir.
+restaurant: On y mange sans faire la vaisselle.
+riz: On en lance sur les mariés.
+salade: On en raconte, avec ou sans vinaigrette.
+sauce: Quand on y est mis, on s'applique davantage.
+saucisse: Le chien le plus long porte presque son nom.
+sel: La mer en est pleine, l'addition parfois aussi.
+soupe: Elle fait grandir, promettent les parents.
+sucre: Le casser sur le dos de quelqu'un n'est pas gentil.
+tarte: On la mange, on la reçoit, et parfois elle est à la crème.
+thé: À cinq heures, les Anglais ne pensent qu'à lui.
+tomate: Fruit pour le botaniste, rouge de honte pour les autres.
+viande: Le végétarien passe son tour.
+vin: Il vieillit mieux que nous.
+yaourt: Petit pot blanc, ou anglais très approximatif.
+vaisselle: Quand elle vole, c'est que le couple se dispute.
+
+# La maison
+appartement: Un chez-soi avec des gens au-dessus et en dessous.
+armoire: Celle à glace fait peur à la bagarre.
+ascenseur: Il a des hauts et des bas toute la journée.
+baignoire: Archimède y a eu une idée.
+balai: Il fait le ménage ou le trajet jusqu'au sabbat.
+balcon: Roméo parlait à quelqu'un qui s'y trouvait.
+bougie: Plus elle vit, plus elle raccourcit.
+bouteille: Parfois elle voyage en mer avec un message.
+brique: Le loup a eu beau souffler, elle a tenu.
+cave: Il y fait frais, et les grands crus s'y plaisent.
+chaise: Quatre pieds, un dos, et jamais assise.
+chambre: On la range, on y dort, ou on y vote des lois.
+cheminée: L'entrée des artistes, le 24 décembre.
+clé: Elle ouvre, elle ferme, et on la cherche partout.
+douche: Écossaise, elle surprend.
+échelle: Passer dessous porte malheur.
+escalier: On y trouve toujours la bonne réponse trop tard.
+étage: Plus il est élevé, plus les courses sont lourdes.
+fauteuil: On gagne dedans quand la victoire est facile.
+fenêtre: Chassé par la porte, on revient par là.
+garage: La voiture y dort, ou un groupe de rock y débute.
+grenier: On y range ce qu'on n'ose pas jeter.
+horloge: Elle a des aiguilles mais ne coud pas.
+immeuble: Des vies empilées, avec des boîtes aux lettres en bas.
+jardin: Candide conseille de cultiver le sien.
+lampe: En la frottant, on gagne peut-être trois vœux.
+maison: Il y en a une bleue, adossée à la colline.
+marteau: Il ne parle qu'aux clous.
+matelas: Certains y cachent leurs billets.
+meuble: Il arrive à plat, avec une vis en trop.
+miroir: Il réfléchit sans penser.
+mur: Il a des oreilles.
+oreiller: Il connaît toutes les confidences.
+outil: Le mauvais ouvrier lui en veut.
+panier: On y met ses achats, ou un ballon.
+parfum: On le porte sans qu'il pèse.
+placard: On y cache des squelettes, ou un amant.
+plafond: L'araignée s'y promène la tête en bas.
+porte: Il faut qu'elle soit ouverte ou fermée.
+poubelle: Un préfet lui a laissé son nom.
+rideau: Il se lève au début du spectacle.
+robinet: Celui qui fuit empêche de dormir.
+savon: On s'en sert pour se laver, ou on en reçoit un.
+serrure: Les curieux y collent un œil.
+tableau: Il attend la craie, ou finit au Louvre.
+table: On s'y met à treize avec inquiétude.
+tapis: À Bagdad, il vole.
+tiroir: Il se referme volontiers sur les doigts.
+toit: Le chat s'y promène, surtout quand il est brûlant.
+valise: Il faut s'asseoir dessus pour la fermer.
+vase: Une seule goutte le fait déborder.
+voisin: Il perce le dimanche matin.
+
+# Le corps et les vêtements
+barbe: Celle du Père Noël est blanche, celle d'un conte est bleue.
+bijou: Il prend un x au pluriel, avec caillou et chou.
+bonnet: L'un est blanc, l'autre aussi : c'est pareil.
+botte: Le Petit Poucet en a volé, et chacune valait sept lieues.
+bouche: Les bébés y mettent tout, la vérité en sort parfois.
+bracelet: Il fait le tour du poignet.
+bras: On les baisse quand on renonce.
+chapeau: On le tire pour féliciter.
+chaussette: Elle perd toujours sa moitié dans la machine.
+chaussure: Cendrillon en a semé une.
+chemise: On en change parfois comme d'avis.
+cheveu: Sur la soupe, il tombe mal.
+cicatrice: Harry Potter la porte sur le front.
+coeur: Il a ses raisons que la raison ignore.
+collier: Il fait le tour du cou, de la dame ou du chien.
+costume: On le porte au bureau comme au carnaval.
+coude: On le lève au bar, on le serre dans le métro.
+cravate: On l'offre à la fête des Pères, faute d'idée.
+dent: Une petite bête passe la nuit pour l'acheter.
+doigt: Le montrer à quelqu'un peut mal finir.
+épaule: On pleure dessus chez un ami.
+estomac: Dans les talons, il est temps de passer à table.
+genou: On le met à terre pour demander sa main.
+gorge: Un chat s'y installe quand on tousse.
+jambe: Une seule suffit au flamant rose pour dormir.
+jupe: Les enfants timides s'y accrochent.
+langue: On la donne au chat quand on ne sait plus.
+larme: Le crocodile en verse des fausses.
+lunette: Une seule pour les étoiles, une paire pour lire.
+main: Elle peut applaudir, mais pas toute seule.
+manteau: La neige en offre un à la campagne.
+moustache: Dalí la portait en pointe.
+muscle: Il gonfle à la salle.
+nez: Celui de Cléopâtre aurait changé le monde.
+oeil: On le ferme quand on est complaisant.
+oreille: Van Gogh en avait une de moins.
+os: Le chien l'enterre, le médecin le radiographie.
+pantalon: Il a deux jambes et ne marche pas.
+peau: On la sauve en s'enfuyant.
+pied: Se lever du mauvais annonce une sale journée.
+poche: On connaît quelque chose comme elle quand on le connaît bien.
+poing: Il tape sur la table à la place des mots.
+pouce: Celui de l'auto-stoppeur travaille beaucoup.
+pyjama: On l'enlève pour aller travailler, en principe.
+robe: Le juge en porte une, le cheval et le vin aussi.
+sang: Le comte Dracula en raffole.
+squelette: Tout le monde en a un, on n'en rit qu'à Halloween.
+veste: On la retourne ou on se la prend.
+ventre: Quand il est affamé, il n'a point d'oreilles.
+visage: On le reconnaît avant le nom.
+vêtement: On le plie, ou il finit sur la chaise.
+
+# La nature
+arbre: Il cache parfois la forêt.
+automne: Il fait tomber les feuilles et rentrer les écoliers.
+branche: Mieux vaut ne pas scier celle où l'on est assis.
+brouillard: On y roule doucement, et on n'y voit goutte.
+caillou: Le Petit Poucet en semait pour rentrer.
+campagne: On y respire, ou les candidats la font.
+cascade: L'eau y saute, l'homme aussi, au cinéma.
+ciel: Les Gaulois craignaient qu'il leur tombe sur la tête.
+colline: Trop petite pour l'alpiniste, assez grande pour essouffler.
+désert: On y prêche sans être entendu.
+étoile: On fait un vœu quand elle file.
+été: La cigale a chanté pendant tout celui-là.
+feuille: Elle naît sur l'arbre, ou sort de l'imprimante.
+flamme: Déclarer la sienne demande du courage.
+fleur: On lui arrache les pétales pour savoir s'il nous aime.
+forêt: On y est perdu avec Hansel et Gretel.
+foudre: En amour, elle a des coups célèbres.
+glacier: Il recule depuis qu'il fait chaud, ou vend des cornets.
+grotte: Nos ancêtres y dessinaient des bisons.
+herbe: Elle est toujours plus verte chez le voisin.
+hiver: La cigale s'y trouve fort dépourvue.
+île: On te demande quoi y emporter, si elle est déserte.
+lac: Lamartine y a demandé au temps de suspendre son vol.
+lune: Le rêveur y est souvent.
+mer: On voit danser celle-ci le long des golfes clairs.
+météo: Elle se trompe, et on la regarde quand même.
+montagne: Elle accouche parfois d'une souris.
+neige: Avec elle, on fabrique un bonhomme.
+nuage: L'ordinateur y range tes photos.
+océan: Il en faut un pour séparer Brest de New York.
+ombre: Lucky Luke tire plus vite qu'elle.
+orage: Compte les secondes, tu sauras s'il s'éloigne.
+paysage: Il défile à la vitre du train.
+pierre: Une seule suffit pour deux coups.
+plage: On en ramène toujours un peu dans la serviette.
+planète: Le Petit Prince en balayait une toute petite.
+pluie: Après elle, le beau temps.
+printemps: Une hirondelle ne suffit pas à le faire.
+racine: Carrée en maths, tragique au théâtre.
+rivière: Elle coule, ou brille au cou des dames.
+rocher: Sisyphe poussait le sien sans fin.
+rose: La vie l'est, chantait Piaf.
+sable: Le marchand en jette dans les yeux.
+saison: Il y en a quatre, Vivaldi les a mises en musique.
+soleil: Il a rendez-vous avec la lune.
+source: Le journaliste la protège, le randonneur y boit.
+tempête: Dans un verre d'eau, elle fait beaucoup de bruit pour rien.
+terre: Elle tourne, et pourtant on ne sent rien.
+tonnerre: Il arrive toujours après l'éclair.
+vague: Le surfeur l'attend, l'esprit distrait l'est.
+vallée: Entre deux sommets, elle prend son temps.
+vent: Autant en emporte-t-il.
+volcan: Quand il se réveille, tout le monde déménage.
+
+# Les gens et les métiers
+acteur: Il meurt souvent, et se relève pour saluer.
+agriculteur: L'amour est dans son pré.
+ancêtre: Tout en haut de l'arbre, mais sans feuilles.
+artiste: Maudit, il sera célèbre plus tard.
+astronaute: Pour lui, un petit pas fut un grand bond.
+avocat: Il se plaide ou se tartine.
+bébé: Il réveille toute la maison et on le trouve mignon.
+berger: Il crie au loup une fois de trop.
+boucher: Il connaît les bons morceaux.
+capitaine: Il quitte le navire le dernier.
+chanteur: Il travaille aussi sous la douche.
+chasseur: Il a toujours raté la plus grosse bête.
+chauffeur: Si tu es champion, appuie sur le champignon.
+chirurgien: Il opère sans magie, mais avec un masque.
+client: Il est roi, tant qu'il paie.
+clown: Son nez est rouge sans être enrhumé.
+coiffeur: Il demande si tu pars en vacances.
+cousin: Il est de la famille, et il pique.
+danseur: Il compte jusqu'à huit, puis recommence.
+dentiste: Il te pose des questions quand tu ne peux pas répondre.
+détective: Il fume la pipe et trouve ça élémentaire.
+docteur: Il demande de dire trente-trois.
+écrivain: Son pire cauchemar est une page blanche.
+élève: Il lève le doigt, ou regarde par la fenêtre.
+empereur: C'est aussi un manchot, ou un Corse.
+enfant: Il demande pourquoi, puis pourquoi.
+espion: Il préfère son cocktail au shaker.
+facteur: Il sonne toujours deux fois.
+fantôme: Un drap, deux trous, et la frousse.
+fée: Elle s'est penchée sur un berceau, baguette en main.
+femme: Elle est l'avenir de l'homme, selon Aragon.
+fermier: Il se lève avec le coq.
+frère: Jacques dormait, alors que les matines sonnaient.
+gardien: Il veille sur le but ou sur le musée.
+géant: Vert, il vend du maïs.
+guerrier: Il repose volontiers chez sa bien-aimée.
+héros: Il arrive juste à temps, avec ou sans cape.
+infirmier: Il promet que ça ne va pas piquer.
+ingénieur: Il construit des ponts, d'abord sur le papier.
+inventeur: Géo Trouvetou en est un.
+journaliste: Tintin l'est, mais on ne le voit jamais écrire.
+juge: Il tranche sans couteau.
+jumeau: On le prend toujours pour l'autre.
+magicien: Il sort un lapin d'un couvre-chef.
+maire: Il t'unit devant l'écharpe tricolore.
+marin: Il a une femme dans chaque port, paraît-il.
+médecin: Molière en a fait un malgré lui.
+musicien: Sur le Titanic, il a continué jusqu'au bout.
+parent: Il te dit de ranger ta chambre.
+pêcheur: Son plus gros succès s'est toujours échappé.
+peintre: Il manie le pinceau, sur toile ou sur façade.
+philosophe: Il cherche la question plus que la réponse.
+pilote: Il est dans l'avion, ou teste une nouvelle série.
+pirate: Un œil caché, une jambe de bois et un perroquet.
+plombier: Mario l'est, entre deux princesses.
+poète: Il a la rime, et parfois disparu avec les autres.
+policier: Un roman avec un cadavre l'est aussi.
+pompier: Il fait vendre des calendriers en décembre.
+président: Il habite à l'Élysée, avec un bail de cinq ans.
+prêtre: Il écoute les péchés et n'en dit rien.
+prince: Un jour il viendra, dit la chanson, et il est charmant.
+princesse: Un petit pois l'empêche de dormir.
+prisonnier: Il compte les jours sur le mur.
+professeur: Tournesol en est un, un peu dur d'oreille.
+reine: Elle va où elle veut sur l'échiquier.
+robot: Il aspire le salon ou veut conquérir le monde.
+roi: On en trouve un dans la galette.
+serveur: Il apporte l'addition, ou héberge des sites.
+soldat: Il défile le 14 juillet.
+sorcier: On apprend à l'être à Poudlard.
+sorcière: Elle a offert une pomme de trop.
+touriste: Il porte un plan, un appareil photo et des coups de soleil.
+vampire: Il ne se voit pas dans la glace et fuit l'ail.
+vendeur: Il trouve que ça te va très bien.
+voleur: Ali Baba en a compté quarante.
+voyageur: Il a beaucoup vu, surtout des gares.
+
+# La ville et les lieux
+aéroport: On y perd ses bagages et on y gagne de l'altitude.
+banque: L'argent y dort, les braqueurs y rêvent.
+bibliothèque: On y chuchote entre les rayons.
+boutique: Ouvrir la sienne, c'est vendre ce qu'on aime.
+camping: On y dort sous la toile, et on y plante des sardines.
+caserne: On y fait son lit au carré.
+cathédrale: Quasimodo y sonnait les cloches.
+château: On en bâtit en Espagne.
+cimetière: Tous ses habitants sont très calmes.
+cinéma: On y pleure dans le noir en mangeant du pop-corn.
+cirque: Des gradins, une piste, ou un grand désordre.
+clinique: On y entre malade, on en sort soigné et facturé.
+collège: On y arrive petit, après avoir été le plus grand.
+école: On y apprend à lire, et on préfère la récré.
+église: On y dit oui, une fois, en principe.
+ferme: On y entend « meuh » dès l'aube.
+frontière: Une simple ligne sur la carte, mais on y montre ses papiers.
+gare: On s'y dit adieu sur le quai.
+hôpital: Quand il se moque de la charité, c'est un comble.
+hôtel: On y dort, mais on ne fait pas son lit.
+labyrinthe: Un fil y est bien utile.
+laboratoire: Des souris y passent des examens.
+magasin: On y entre pour regarder, on en sort avec un sac.
+mairie: Liberté, égalité, fraternité sont écrites sur sa façade.
+marché: Il est aux puces, ou noir.
+moulin: Don Quichotte l'a pris pour un géant.
+musée: On y regarde sans toucher.
+palais: Le roi y habite, le gourmet l'a dans la bouche.
+parc: On y pousse les balançoires, ou le bébé y joue.
+pharmacie: Une croix verte clignote devant.
+phare: Il guide les bateaux, ou éblouit la nuit.
+piscine: Il est interdit de courir au bord.
+pont: À Avignon, on y danse.
+port: Les bateaux s'y reposent, l'ordinateur en a aussi.
+prison: Au Monopoly, on y va sans passer par la case départ.
+route: Toutes mènent à Rome, sauf erreur de GPS.
+rue: Elle a un nom et des numéros, mais ne répond pas.
+stade: Il chante faux à des milliers de voix.
+théâtre: Trois coups, et on se tait.
+tour: Une dame de fer à Paris, ou un vélo en juillet.
+tunnel: On cherche la lumière au bout.
+université: On y rate ses cours dans un amphi.
+usine: Charlot y serrait des boulons.
+ville: Alphonse Allais la voulait construite à la campagne.
+village: Les irréductibles Gaulois y vivent.
+zoo: On y paie pour voir ceux qui n'ont rien demandé.
+
+# Les transports et les objets
+ambulance: Son nom est écrit à l'envers sur le capot.
+ancre: On la jette pour ne plus bouger.
+appareil: Au téléphone, on demande qui y est.
+avion: Il ne bat pas des ailes.
+ballon: Il est rond, sauf au rugby.
+bateau: Sur l'eau, ou trop banal.
+bicyclette: Yves Montand la prenait avec Paulette.
+bouclier: Un chef gaulois se fait porter dessus.
+boussole: La perdre, c'est ne plus savoir où on en est.
+caméra: Quand elle est cachée, on se fait piéger.
+camion: On rêve d'en avoir un rouge avec une échelle.
+canon: On lui met des boulets, ou il est très beau.
+carnet: On y note tout, et le mauvais se signe à la maison.
+carte: Le château qu'on en fait ne tient jamais.
+cloche: Elle rapporte des chocolats de Rome.
+crayon: On le taille, et il raccourcit.
+drapeau: Il est bleu, blanc et bien connu.
+enveloppe: Il faut la lécher, hélas.
+épée: Arthur a tiré la sienne d'un rocher.
+flèche: Cupidon n'en manque pas.
+fusée: Celle de Tintin avait des carreaux rouges.
+hélicoptère: Il décolle sans prendre d'élan.
+journal: Il se lit au café, ou se tient en cachette.
+jouet: Dans un film, il s'anime dès qu'on quitte la chambre.
+lettre: L'alphabet en a vingt-six, la boîte jaune beaucoup plus.
+livre: On peut le dévorer sans grossir.
+médaille: Elle a toujours un revers.
+micro: On souffle dedans en disant « un, deux ».
+monnaie: Rendue en pièces, elle peut être celle du singe.
+moteur: Le réalisateur le demande avant « action ».
+moto: Elle penche dans les virages.
+navire: Le petit de la chanson n'avait ja-ja-jamais pris la mer.
+ordinateur: Quand ça bloque, on l'éteint et on le rallume.
+papier: Il perd contre les ciseaux et gagne contre la pierre.
+parachute: On a tout intérêt à ce qu'il s'ouvre.
+parapluie: On l'oublie dès qu'il fait beau.
+passeport: La photo n'y sourit jamais.
+peinture: Attention, elle est peut-être encore fraîche.
+pelle: Elle va avec le seau, ou se roule à deux.
+photographie: Dis « ouistiti ».
+pile: L'autre côté s'appelle face.
+plume: Au clair de la lune, Pierrot doit la prêter.
+poupée: La russe en cache toujours une autre.
+radio: Elle parle dans la voiture, ou regarde tes os.
+roue: Le paon la fait très bien.
+sac: Celui d'une dame contient tout, sauf ce qu'elle y cherche.
+stylo: On le prête et on ne le revoit jamais.
+tambour: On bat dessus, ou il tourne dans la machine à laver.
+taxi: On lève la main et il ne s'arrête pas.
+téléphone: Il pleure, chantait Claude François.
+télévision: On se dispute pour choisir la chaîne.
+timbre: Il voyage collé dans son coin.
+train: Un seul peut en cacher un autre.
+trésor: Une croix sur la carte, et on creuse.
+trompette: Quand un nez y ressemble, il regarde en l'air.
+vélo: On n'oublie jamais comment en faire.
+violon: Quand on dit que la nuit s'y passe, c'est au poste.
+voile: On la hisse, ou la mariée le soulève.
+voiture: On la gare, et on oublie où.
+wagon: Il suit bêtement la locomotive.
+guitare: Elle rassemble tout le monde autour du feu de camp.
+piano: Des touches noires, des touches blanches, et des voisins patients.
+
+# Les loisirs et la culture
+anniversaire: Il revient tous les ans, avec une bougie de plus.
+aventure: Indiana Jones en cherche, chapeau sur la tête.
+bande: Elle est dessinée, ou de copains.
+cadeau: On dit « il ne fallait pas » en l'ouvrant.
+carnaval: On s'y cache derrière un masque, à Nice ou à Rio.
+chanson: Tout finit par elle, en France.
+championnat: Il faut toute une saison pour savoir qui est le meilleur.
+chasse: Qui y va perd sa place.
+concert: On y va pour écouter, et on filme.
+couleur: Le caméléon en change.
+danse: Celle de Saint-Guy n'a rien d'agréable.
+dessin: Quand tu ne comprends pas, on te propose d'en faire un.
+divorce: On s'était dit oui, et maintenant c'est non.
+énigme: Le Sphinx en posait une, et gare à la mauvaise réponse.
+fête: On la souhaite aux mères, puis aux pères.
+film: Le spoiler le gâche.
+football: À la fin, disait-on, c'est l'Allemagne qui gagne.
+histoire: Elle se répète, ou se raconte au moment du coucher.
+humour: Quand il est noir, il ne fait pas rire tout le monde.
+jeu: Tu es en plein dedans.
+légende: Elle est sous la photo, ou racontée depuis des siècles.
+magie: Un, deux, trois, abracadabra.
+mariage: On y lance le bouquet.
+match: Il peut finir nul sans être mauvais.
+musique: Elle adoucit les mœurs.
+natation: On y avance en papillon ou sur le dos.
+noël: On y découvre des paquets sous un sapin.
+opéra: Un fantôme y a sa loge.
+pêche: On l'a quand on est en forme.
+poésie: On l'apprenait par cœur pour la réciter debout.
+promenade: Celle des Anglais est à Nice.
+puzzle: Il manque toujours la dernière pièce.
+randonnée: On en revient avec des ampoules et de belles photos.
+roman: Quand il est à l'eau de rose, il finit bien.
+rugby: On y marque en transformant un essai.
+sculpture: Rodin a laissé la sienne réfléchir.
+spectacle: Il doit continuer, quoi qu'il arrive.
+sport: On s'y remet chaque année en janvier.
+statue: Celle de New York a le bras levé.
+tennis: Zéro s'y dit parfois « jeu blanc ».
+tournoi: Autrefois à cheval avec une lance, aujourd'hui avec un tableau.
+vacances: Elles passent toujours trop vite.
+victoire: On la fête sur les Champs-Élysées.
+voyage: Les plus belles photos en viennent, et ils forment la jeunesse.
+
+# Les idées et les sentiments
+accident: Un constat amiable le suit, si tout va bien.
+alphabet: Il commence et finit toujours pareil, de A à Z.
+amitié: Montaigne l'expliquait ainsi : parce que c'était lui, parce que c'était moi.
+amour: Il dure trois ans, ou toujours.
+argent: Il ne fait pas le bonheur, mais ça dépend de qui le dit.
+beauté: Elle a dompté une bête.
+bonheur: Il est dans le pré, cours-y vite.
+bruit: Les voisins s'en plaignent.
+calme: Il vient avant la tempête.
+cauchemar: On s'en réveille soulagé.
+chaleur: Elle fait transpirer et sortir les ventilateurs.
+chance: Le trèfle à quatre feuilles en apporterait.
+colère: Elle est mauvaise conseillère et fait claquer les portes.
+courage: On le prend à deux mains.
+crime: Presque parfait, chez Hitchcock.
+curiosité: Un vilain défaut, dit-on aux enfants.
+danger: Un panneau triangulaire t'en avertit.
+découverte: Christophe Colomb en a fait une par erreur.
+démocratie: Le pire des régimes, à l'exception de tous les autres.
+destin: C'était écrit.
+douleur: On la note de un à dix.
+élection: On passe par l'isoloir.
+énergie: On en manque le lundi.
+enfance: On y retombe avec une madeleine.
+ennui: Il naquit un jour de l'uniformité.
+erreur: Elle est humaine, mais pas quand elle dure.
+espoir: Tant qu'il y a de la vie, il y en a.
+éternité: C'est long, surtout vers la fin.
+fatigue: Le café la cache mal.
+faim: Elle fait sortir le loup du bois.
+fièvre: Le samedi soir, Travolta l'avait.
+folie: Elle porte un entonnoir sur la tête.
+froid: Jeter celui-là, c'est gêner toute la tablée.
+génie: Il sort de sa lampe, ou a tout compris avant les autres.
+guerre: Qui veut la paix la prépare.
+hasard: Il fait bien les choses.
+honte: Elle fait rougir et regarder ses souliers.
+horizon: Il recule quand on avance.
+idée: Une ampoule s'allume au-dessus de ta tête.
+jalousie: Othello en est mort, et certains volets en portent le nom.
+jeunesse: Si elle savait, si vieillesse pouvait.
+justice: Elle a les yeux bandés et une balance.
+lecture: Elle fait oublier l'arrêt de bus.
+liberté: Éluard écrivait ton nom.
+lumière: Les frères ont inventé le cinéma, les philosophes un siècle.
+maladie: Elle court, elle court, quand elle est d'amour.
+mémoire: L'éléphant en a une très bonne.
+mensonge: Il a allongé le nez de Pinocchio.
+message: Le portable vibre quand il arrive.
+mystère: Agatha Christie en faisait un par livre.
+naissance: Sa date, tu la connais sans l'avoir vue venir.
+orgueil: L'autre moitié du titre, chez Jane Austen, s'appelle préjugés.
+paix: Une colombe la porte dans son bec.
+paresse: Le péché le moins fatigant.
+passion: Un peu, beaucoup, et juste avant « à la folie ».
+patience: On y joue seul, avec des cartes.
+peur: Elle n'évite pas le danger.
+politesse: Bonjour, merci, s'il vous plaît.
+prière: Les mains jointes, à genoux.
+problème: Un train part de Paris, un autre de Lyon.
+proverbe: Tel père, tel fils, en est un.
+question: Elle finit par un crochet et un point.
+rêve: Martin Luther King en avait un.
+révolution: En 1789, ou en un an autour du Soleil.
+richesse: Picsou se baigne dedans.
+rire: C'est le propre de l'homme.
+sagesse: Quatre dents en portent le nom.
+santé: On la souhaite en levant son verre.
+science: On la fait en blouse blanche, ou en fiction.
+secret: On jure de le garder, puis on le raconte.
+silence: Il est d'or.
+soif: Garder une poire pour elle est prudent.
+solitude: Robinson en souffrait jusqu'à un vendredi.
+sommeil: Il fuit celui qui compte les moutons.
+sourire: Celui de la Joconde intrigue.
+souvenir: Une tour Eiffel miniature, par exemple.
+surprise: Elle saute du gâteau, ou se cache dans l'œuf en chocolat.
+temps: Proust l'a cherché, il était perdu.
+travail: C'est la santé, mais ne rien faire la conserve.
+tristesse: Sagan lui a dit bonjour.
+univers: Il grandit sans arrêt, et on ne sait pas dans quoi.
+vengeance: Un plat qui se mange froid.
+vérité: Elle sort toute nue du puits.
+vertige: On l'a en regardant en bas.
+vitesse: Les radars ne s'intéressent qu'à elle.

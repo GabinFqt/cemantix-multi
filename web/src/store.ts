@@ -34,7 +34,7 @@ function tell(before: RoomState | null, next: RoomState) {
   // What happened before you arrived is not news.
   if (!before || !latest || latest.seq <= (before.news?.at(-1)?.seq ?? 0)) return
   headline.value = latest
-  if (latest.kind === 'hint' || (latest.kind === 'burning' && latest.player !== next.you)) navigator.vibrate?.(120)
+  if ((latest.kind === 'hint' && (latest.to?.includes(next.you) ?? true)) || (latest.kind === 'burning' && latest.player !== next.you)) navigator.vibrate?.(120)
   clearTimeout(headlineTimer)
   headlineTimer = window.setTimeout(() => (headline.value = null), HEADLINE_MS)
 }

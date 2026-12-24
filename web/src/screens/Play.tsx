@@ -52,7 +52,13 @@ function Headline({ room }: { room: RoomState }) {
 }
 
 function describe(news: News, room: RoomState) {
-  if (news.kind === 'hint') return 'Nouvel indice !'
+  if (news.kind === 'noHint') return 'Pas besoin d’indice, vous brûlez !'
+  if (news.kind === 'hint') {
+    if (!news.to) return 'Nouvel indice !'
+    if (news.to.includes(room.you)) return 'Un coup de pouce pour toi !'
+    const names = room.players.filter((p) => news.to?.includes(p.id)).map((p) => p.name)
+    return `Coup de pouce pour ${names.length > 2 ? `${names.length} joueurs` : names.join(' et ')}`
+  }
   const you = news.player === room.you
   const name = you ? 'Tu' : (room.players.find((p) => p.id === news.player)?.name ?? 'Quelqu’un')
   if (news.kind === 'lead') return `${name} ${you ? 'prends' : 'prend'} la tête : ${news.rank} ‰`
@@ -64,9 +70,10 @@ function Hints({ hints }: { hints: Hint[] }) {
   return (
     <ul class="hints" aria-label="Indices">
       {hints.map((h) => (
-        <li key={h.kind === 'word' ? h.score.word : h.kind} style={h.kind === 'word' ? { background: HEAT_COLORS[heat(h.score)] } : undefined}>
+        <li key={h.kind === 'word' ? h.score.word : h.kind} class={h.kind} style={h.kind === 'word' ? { background: HEAT_COLORS[heat(h.score)] } : undefined}>
           {h.kind === 'word' && <><b>{h.score.word}</b> {h.score.rank} ‰</>}
           {h.kind === 'length' && <><b>{h.length}</b> lettres</>}
+          {h.kind === 'riddle' && <>« {h.riddle.replace(/ ([?!:;])/g, '\u00a0$1')} »</>}
           {h.kind === 'initial' && <>commence par <b>{h.initial}</b></>}
         </li>
       ))}

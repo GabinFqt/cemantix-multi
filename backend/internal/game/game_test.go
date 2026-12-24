@@ -2,8 +2,10 @@ package game
 
 import (
 	"slices"
+	"strings"
 	"sync"
 	"testing"
+	"unicode"
 )
 
 var once = sync.OnceValues(Load)
@@ -42,8 +44,45 @@ func TestRanks(t *testing.T) {
 	if s := try(t, p, "chat"); s.Rank != Found || s.Temp != 100 {
 		t.Errorf("the secret itself scores %+v", s)
 	}
-	if len(p.ranks) != Found || p.Closest[0].Rank != Found-1 || len(p.Closest) != closest {
-		t.Errorf("%d ranks, closest %+v", len(p.ranks), p.Closest)
+	used := map[int]bool{}
+	for _, rank := range p.ranks {
+		used[rank] = true
+	}
+	if len(used) != Found || used[0] || len(p.Closest) != closest {
+		t.Errorf("%d ranks, closest %+v", len(used), p.Closest)
+	}
+}
+
+func TestFormsOfAWordShareTheirRank(t *testing.T) {
+	m := load(t)
+	for secret, forms := range map[string][]string{
+		"musique": {"musical", "musicale", "musicaux", "musicales"},
+		"cadeau":  {"offrir", "offrez", "offert"},
+		"chat":    {"chien", "chiens"},
+	} {
+		p := m.NewPuzzle(secret)
+		want := try(t, p, forms[0])
+		for _, form := range forms[1:] {
+			if s := try(t, p, form); s.Rank != want.Rank || s.Rank == 0 || s.Temp == want.Temp {
+				t.Errorf("%s: %+v and %+v", secret, want, s)
+			}
+		}
+		families := map[int]bool{m.family[p.secret]: true}
+		for _, s := range p.Closest {
+			if f := m.family[m.exact[s.Word]]; families[f] {
+				t.Errorf("%s: %q comes twice in %+v", secret, s.Word, p.Closest)
+			} else {
+				families[f] = true
+			}
+		}
+	}
+	// Only the secret itself wins, and different words stay different.
+	p := m.NewPuzzle("porte")
+	if s := try(t, p, "portes"); s.Rank == Found || s.Rank == 0 {
+		t.Errorf("the plural of the secret: %+v", s)
+	}
+	if m.family[m.exact["porte"]] == m.family[m.exact["porter"]] {
+		t.Error("porte is not porter")
 	}
 }
 
@@ -86,16 +125,19 @@ func TestHintsHelpWithoutGivingTheAnswer(t *testing.T) {
 	check := func(t *testing.T, secret string) {
 		t.Parallel()
 		p := m.NewPuzzle(secret)
-		h := p.Hints()
-		if len(h) != 4 || h[2].Length != len([]rune(p.Secret)) || h[3].Initial == "" {
-			t.Fatalf("%s: %+v", p.Secret, h)
+		for _, r := range [][2]int{{100, 220}, {440, 560}, {740, 860}, {880, 930}} {
+			first, ok := p.WordHint(r[0], r[1], func(int) bool { return false })
+			if !ok || first.Score.Rank < r[0] || first.Score.Rank > r[1] || p.givesAway(first.Score.Word) {
+				t.Errorf("%s, %v: %+v", secret, r, first.Score)
+				continue
+			}
+			next, ok := p.WordHint(r[0], r[1], func(rank int) bool { return rank == first.Score.Rank })
+			if !ok || next.Score.Rank == first.Score.Rank {
+				t.Errorf("%s, %v: %+v again", secret, r, next.Score)
+			}
 		}
-		warm, hot := h[0].Score, h[1].Score
-		if warm.Rank < 400 || warm.Rank > 600 || hot.Rank < 740 || hot.Rank > 880 {
-			t.Errorf("%s: %+v then %+v", p.Secret, warm, hot)
-		}
-		if p.givesAway(warm.Word) || p.givesAway(hot.Word) {
-			t.Errorf("%s: %s or %s gives it away", p.Secret, warm.Word, hot.Word)
+		if h := p.LengthHint(); h.Length != len([]rune(secret)) {
+			t.Errorf("%s: %+v", secret, h)
 		}
 	}
 	for i := 0; i < len(m.Secrets); i += 12 {
@@ -107,7 +149,27 @@ func TestHintsHelpWithoutGivingTheAnswer(t *testing.T) {
 			t.Errorf("givesAway(%s) = %v", word, !want)
 		}
 	}
-	if h := m.NewPuzzle("école").Hints(); h[3].Initial != "É" {
-		t.Errorf("initial: %+v", h[3])
+}
+
+func TestRiddles(t *testing.T) {
+	m := load(t)
+	for _, secret := range m.Secrets {
+		riddle := m.riddles[secret]
+		if riddle == "" || len([]rune(riddle)) > 90 {
+			t.Errorf("%s: riddle %q", secret, riddle)
+		}
+		for _, word := range strings.FieldsFunc(tidy(riddle), func(r rune) bool { return !unicode.IsLetter(r) }) {
+			if fold(word) == fold(secret) || len(word) >= 4 && (&Puzzle{Secret: secret}).givesAway(word) && strings.HasPrefix(fold(word), fold(secret)[:min(4, len(fold(secret)))]) {
+				t.Errorf("%s: %q gives it away in %q", secret, word, riddle)
+			}
+		}
+	}
+	p := m.NewPuzzle("école")
+	if h := p.RiddleHint(); h.Kind != "riddle" || h.Riddle == "" {
+		t.Errorf("riddle: %+v", h)
+	}
+	p.model = &Model{}
+	if h := p.RiddleHint(); h.Kind != "initial" || h.Initial != "É" {
+		t.Errorf("a secret without a riddle: %+v", h)
 	}
 }

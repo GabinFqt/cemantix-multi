@@ -9,6 +9,8 @@ import (
 const (
 	// Found is the rank of the secret word. The closest other word has rank 999,
 	// and so on down to 1. Rank 0 is for all the words that are further away.
+	// All the forms of a word (plural, feminine, conjugation) share the rank of
+	// the closest one.
 	Found = 1000
 
 	maxLetters = 30
@@ -27,7 +29,7 @@ type Puzzle struct {
 
 	model  *Model
 	secret int
-	ranks  map[int]int
+	ranks  map[int]int // by index of the word, without rank 0
 	// Closest holds the words nearest to the secret, for the end of the game.
 	Closest []Score
 }
@@ -36,7 +38,7 @@ const closest = 12
 
 // NewPuzzle ranks the words around secret, which must be a word of the model.
 func (m *Model) NewPuzzle(secret string) *Puzzle {
-	p := &Puzzle{Secret: secret, model: m, secret: m.exact[secret], ranks: make(map[int]int, Found)}
+	p := &Puzzle{Secret: secret, model: m, secret: m.exact[secret], ranks: map[int]int{}}
 	type near struct {
 		word int
 		temp float64
@@ -49,11 +51,22 @@ func (m *Model) NewPuzzle(secret string) *Puzzle {
 	slices.SortFunc(all, func(a, b near) int {
 		return cmp.Or(cmp.Compare(b.temp, a.temp), cmp.Compare(a.word, b.word))
 	})
-	for i, w := range all[:min(len(all), Found)] {
-		p.ranks[w.word] = Found - i
-	}
-	for _, w := range all[1:min(len(all), closest+1)] {
-		p.Closest = append(p.Closest, p.score(w.word))
+	p.ranks[p.secret] = Found
+	next, families := Found-1, map[int]int{}
+	for _, w := range all[1:] {
+		family := m.family[w.word]
+		rank, seen := families[family]
+		if !seen {
+			if next == 0 {
+				continue // still looking for other forms of the ranked words
+			}
+			rank, next = next, next-1
+			families[family] = rank
+		}
+		p.ranks[w.word] = rank
+		if !seen && family != m.family[p.secret] && len(p.Closest) < closest {
+			p.Closest = append(p.Closest, p.score(w.word))
+		}
 	}
 	return p
 }

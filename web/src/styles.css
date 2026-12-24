@@ -97,6 +97,7 @@ section { display: grid; gap: 14px; align-content: start; }
 .headline p { padding: 6px 12px; border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; animation: arrive .25s ease-out; }
 .hints { display: flex; flex-wrap: wrap; gap: 6px; }
 .hints li { padding: 5px 11px; border-radius: 10px; background: var(--paper); font-size: 15px; font-variant-numeric: tabular-nums; }
+.hints .riddle { flex-basis: 100%; font-weight: 700; }
 .hints li[style] { box-shadow: 0 0 0 2px var(--paper); }
 .hints .countdown { background: none; padding-inline: 4px; font-weight: 700; }
 .rivals { display: flex; gap: 8px; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scrollbar-width: none; }

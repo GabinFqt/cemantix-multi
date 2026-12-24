@@ -58,7 +58,8 @@ type Player struct {
 	conn  Conn
 	gone  time.Time // when conn was lost
 	wins  int
-	tries []try // the closest first
+	tries []try       // the closest first
+	words []game.Hint // given to this player
 	last  *attempt
 	acked int64 // ID of the last guess received
 }
@@ -77,8 +78,8 @@ type Room struct {
 	started time.Time
 	result  *result
 	pace    Pace
-	hints   []game.Hint // all those of the game
-	given   int         // how many of them have been revealed
+	given   int         // how many hints have been revealed
+	shared  []game.Hint // those for everybody, after the words
 	timer   *time.Timer // for the next hint
 	news    []news
 	seq     int       // of the last news
@@ -221,9 +222,9 @@ func (r *Room) start() {
 	r.puzzle = r.model.NewPuzzle(r.pickSecret())
 	r.phase, r.result, r.started = Playing, nil, r.now()
 	for _, p := range r.players {
-		p.tries, p.last = nil, nil
+		p.tries, p.words, p.last = nil, nil, nil
 	}
-	r.hints, r.given, r.news = r.puzzle.Hints(), 0, nil
+	r.shared, r.given, r.news = nil, 0, nil
 	r.giveHints()
 }
 

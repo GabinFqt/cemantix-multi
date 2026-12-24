@@ -6,8 +6,8 @@ export const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : 
 export const paceName: Record<Pace, string> = { none: 'Aucun', normal: 'Normal', fast: 'Rapide' }
 export const paceText: Record<Pace, string> = {
   none: 'Aucun indice : débrouillez-vous.',
-  normal: 'Pour tout le monde : un mot tiède à 3 min, un mot chaud à 6, le nombre de lettres à 9, la première lettre à 12.',
-  fast: 'Pour tout le monde : un mot tiède à 1 min 30, un mot chaud à 3 min, le nombre de lettres à 4 min 30, la première lettre à 6.',
+  normal: 'À 3 et 6 min, un mot pour aider ceux qui sont derrière, sans les amener devant le premier. Puis pour tous : le nombre de lettres à 9 min, une devinette à 12.',
+  fast: 'À 1 min 30 et 3 min, un mot pour aider ceux qui sont derrière, sans les amener devant le premier. Puis pour tous : le nombre de lettres à 4 min 30, une devinette à 6 min.',
 }
 
 export const degrees = (temp: number) => `${temp.toFixed(1).replace('.', ',').replace('-', '−')}°`

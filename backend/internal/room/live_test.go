@@ -26,11 +26,12 @@ func TestHintsComeWithTimeForEverybody(t *testing.T) {
 	if v := tb.conns[1].state(t); len(v.Hints) != 0 {
 		t.Fatal("too early")
 	}
-	for i, kind := range []string{"word", "word", "length", "initial"} {
+	for i, kind := range []string{"word", "word", "length", "riddle"} {
 		tb.pass(3 * time.Minute)
 		for _, c := range tb.conns {
 			v := c.state(t)
-			if len(v.Hints) != i+1 || v.Hints[i].Kind != kind || v.News[len(v.News)-1].Kind != "hint" {
+			// Nobody has tried anything: they are all as lost, so all get the same.
+			if n := v.News[len(v.News)-1]; len(v.Hints) != i+1 || v.Hints[i].Kind != kind || n.Kind != "hint" || n.To != nil {
 				t.Fatalf("hint %d: %+v, news %+v", i, v.Hints, v.News)
 			}
 			if (v.HintMs > 0) != (i < 3) {
@@ -39,13 +40,75 @@ func TestHintsComeWithTimeForEverybody(t *testing.T) {
 		}
 	}
 	tb.pass(time.Hour) // nothing left: must not crash
-	tb.do(0, Command{Type: "giveUp"})
+	tb.guess(0, tb.room.puzzle.Secret)
 	if r := tb.conns[1].state(t).Result; r.Hints != 4 {
-		t.Errorf("the result must count the hints: %+v", r)
+		t.Errorf("the result must count the hints of the winner: %+v", r)
 	}
 	tb.start()
 	if v := tb.conns[1].state(t); len(v.Hints) != 0 || len(v.News) != 0 {
 		t.Errorf("the next game must start without hints: %+v", v)
+	}
+}
+
+func TestWordsHelpThoseBehind(t *testing.T) {
+	tb := sit(t, 3)
+	tb.start()
+	tb.secret("chat")
+	tb.guess(0, "chien") // far ahead
+	tb.guess(1, "canapé")
+	lead, low := tb.seats[0].best(), tb.seats[1].best()
+	previous := []int{0, low, 0}
+	for range wordHints {
+		tb.pass(3 * time.Minute)
+		if v := tb.conns[0].state(t); len(v.Hints) != 0 || len(v.News[len(v.News)-1].To) != 2 {
+			t.Fatalf("the leader needs no word: %+v, %+v", v.Hints, v.News)
+		}
+		for i := 1; i < 3; i++ {
+			v := tb.conns[i].state(t)
+			got := v.Hints[len(v.Hints)-1].Score
+			if got.Rank <= previous[i] || got.Rank >= lead {
+				t.Errorf("player %d, between %d and %d: %+v", i, previous[i], lead, got)
+			}
+			if strings.Contains(tb.conns[0].last, `"`+got.Word+`"`) {
+				t.Errorf("the leader sees %q", got.Word)
+			}
+			previous[i] = got.Rank
+		}
+	}
+	token, _ := tb.room.Join("")
+	late := &fakeConn{}
+	tb.room.Connect(token, late)
+	tb.pass(3 * time.Minute)
+	if v := late.state(t); len(v.Hints) != 1 || v.Hints[0].Kind != "length" {
+		t.Errorf("a late player gets what is for everybody: %+v", v.Hints)
+	}
+}
+
+func TestWordsWhenNobodyIsBehind(t *testing.T) {
+	tb := sit(t, 2)
+	tb.start()
+	tb.secret("chat")
+	tb.guess(0, "canapé") // in the top 1000, but still lost
+	tb.pass(3 * time.Minute)
+	a, b := tb.conns[0].state(t).Hints, tb.conns[1].state(t).Hints
+	if len(a) != 1 || len(b) != 1 || a[0].Score.Word != b[0].Score.Word || a[0].Score.Rank < lukewarm-spread {
+		t.Fatalf("both must get the same word: %+v, %+v", a, b)
+	}
+	tb.guess(0, a[0].Score.Word)
+	tb.guess(1, a[0].Score.Word)
+	tb.pass(3 * time.Minute)
+	c, d := tb.conns[0].state(t).Hints, tb.conns[1].state(t).Hints
+	if len(c) != 2 || len(d) != 2 || c[1].Score.Word != d[1].Score.Word || c[1].Score.Rank <= a[0].Score.Rank {
+		t.Errorf("neck and neck, a better word for both: %+v, %+v", c, d)
+	}
+
+	alone := sit(t, 1)
+	alone.start()
+	alone.secret("chat")
+	alone.guess(0, "chien")
+	alone.pass(3 * time.Minute)
+	if v := alone.conns[0].state(t); len(v.Hints) != 0 || v.News[len(v.News)-1].Kind != "noHint" {
+		t.Errorf("so close, a word would not help: %+v, %+v", v.Hints, v.News)
 	}
 }
 
@@ -106,7 +169,7 @@ func TestNews(t *testing.T) {
 	if n := last(); n.Kind != "" {
 		t.Errorf("a cold word is no news: %+v", n)
 	}
-	tb.guess(0, "femelles") // the edge of the top 1000
+	tb.guess(0, "canapé") // the edge of the top 1000
 	tb.guess(1, "animal")
 	if n := last(); n.Player != tb.seats[1].ID || n.Kind != "burning" || n.Rank < burning {
 		t.Errorf("burning: %+v", n)

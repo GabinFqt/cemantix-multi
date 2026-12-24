@@ -17,6 +17,7 @@ import (
 	"log"
 	"math"
 	"os"
+	"strconv"
 	"strings"
 	"unicode"
 )
@@ -42,28 +43,43 @@ func main() {
 	log.Printf("%d words, %d MB", n, len(out)>>20)
 }
 
-func lexicon(path string) (map[string]bool, error) {
+// lexicon maps each word to its base form: "chevaux" to "cheval", "mange" to
+// "manger". A word that is its own base form stays so ("porte" is not "porter"),
+// unless hardly anybody uses it that way: "chiens" is also a rare adjective.
+func lexicon(path string) (map[string]string, error) {
 	body, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	known := map[string]bool{}
-	for _, w := range extra {
-		known[w] = true
-	}
+	base, best := map[string]string{}, map[string]float64{}
 	for line := range strings.Lines(string(body)) {
-		word, _, _ := strings.Cut(line, "\t")
-		if len([]rune(word)) > 1 && strings.IndexFunc(word, func(r rune) bool { return !unicode.IsLower(r) && r != '-' }) < 0 {
-			known[word] = true
+		// The columns are described in the first line of the file.
+		f := strings.Split(line, "\t")
+		word := f[0]
+		if len(f) < 10 || len([]rune(word)) < 2 || strings.IndexFunc(word, func(r rune) bool { return !unicode.IsLower(r) && r != '-' }) >= 0 {
+			continue
+		}
+		films, _ := strconv.ParseFloat(f[8], 64)
+		books, _ := strconv.ParseFloat(f[9], 64)
+		use := films + books
+		if f[2] == word {
+			use *= 10
+		}
+		if _, seen := base[word]; !seen || use > best[word] {
+			base[word], best[word] = f[2], use
 		}
 	}
-	return known, nil
+	for _, w := range extra {
+		base[w] = w
+	}
+	return base, nil
 }
 
-// convert writes a header line "words dimensions", the words one per line, then
+// convert writes a header line "words dimensions", the words one per line, each
+// followed by its base form if that is another word, then
 // one signed byte per dimension: angles are all the game needs, and they
 // survive the rounding.
-func convert(path string, known map[string]bool) (int, []byte, error) {
+func convert(path string, known map[string]string) (int, []byte, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		return 0, nil, err
@@ -85,12 +101,17 @@ func convert(path string, known map[string]bool) (int, []byte, error) {
 			return 0, nil, err
 		}
 		word = strings.TrimSpace(word)
-		if !known[word] {
+		base, ok := known[word]
+		if !ok {
 			continue
 		}
 		delete(known, word) // no duplicates
 		kept++
-		words.WriteString(word + "\n")
+		words.WriteString(word)
+		if base != word {
+			words.WriteString(" " + base)
+		}
+		words.WriteString("\n")
 		values, peak := make([]float64, dims), 0.0
 		for i := range values {
 			values[i] = float64(math.Float32frombits(binary.LittleEndian.Uint32(raw[4*i:])))

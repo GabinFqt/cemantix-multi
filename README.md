@@ -8,7 +8,7 @@ Pour jouer : <https://cemantix.gab1.fr>
 - Le jeu propose de s'installer sur l'écran d'accueil du téléphone (en HTTPS seulement).
 - Un joueur crée un salon à 4 chiffres, les autres scannent le QR code ou tapent le code.
 - Pendant la partie, chacun voit où en sont les autres, mais pas leurs mots. Les exploits sont annoncés en direct.
-- Des indices tombent pour tout le monde en même temps : un mot tiède, un mot chaud, le nombre de lettres, puis la première lettre. Toutes les 3 minutes, toutes les 90 secondes ou jamais, au choix du créateur du salon.
+- Des indices aident ceux qui sont derrière : deux mots, à mi-chemin entre leur meilleur mot et celui du premier, jamais au-dessus. Si tout le monde est perdu ou à égalité, chacun reçoit le même mot. Ensuite, pour tous : le nombre de lettres, puis une devinette. Toutes les 3 minutes, toutes les 90 secondes ou jamais, au choix du créateur du salon.
 
 ## Lancer le jeu
 
@@ -39,7 +39,7 @@ Ensuite, `./deploy.sh` met à jour. Les salons sont gardés en mémoire : une mi
 ## Lire un score
 
 - **La température** : la proximité de sens entre ton mot et le mot secret, sur 100°.
-- **Le ‰** : le rang parmi les 1000 mots les plus proches. 999 ‰ est le plus proche de tous, 1000 ‰ le mot lui-même.
+- **Le ‰** : le rang parmi les 1000 mots les plus proches. 999 ‰ est le plus proche de tous, 1000 ‰ le mot lui-même. Toutes les formes d'un mot (pluriel, féminin, conjugaison) ont le même rang.
 
 ## Vérifier
 
@@ -65,7 +65,7 @@ backend/
 web/src/             l'interface (Preact), un fichier par écran dans screens/
 ```
 
-Les mots à deviner sont dans `backend/internal/game/secrets.txt` : ajoute ou retire ce que tu veux, puis relance.
+Les mots à deviner sont dans `backend/internal/game/secrets.txt` : ajoute ou retire ce que tu veux, puis relance. Les devinettes sont dans `riddles.txt`, à côté : un mot sans devinette donne sa première lettre.
 
 ## Sources et licences
 

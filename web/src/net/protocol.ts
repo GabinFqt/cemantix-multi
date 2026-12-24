@@ -28,8 +28,8 @@ export type Result = {
   seconds: number
   closest: Score[]
   boards: { player: string; best: Try[] }[]
-  /** How many hints were given. */
-  hints: number
+  /** How many hints the winner got. */
+  hints?: number
   awards: Award[]
 }
 
@@ -45,10 +45,12 @@ export type Pace = 'none' | 'normal' | 'fast'
 export type Hint =
   | { kind: 'word'; score: Score }
   | { kind: 'length'; length: number }
+  | { kind: 'riddle'; riddle: string }
   | { kind: 'initial'; initial: string }
 
 /** One line about the game. seq grows, even from one game to the next. */
-export type News = { seq: number } & ({ kind: 'hint' } | { kind: 'lead' | 'hot' | 'burning'; player: string; rank: number })
+/** Without 'to', a hint is for everybody. */
+export type News = { seq: number } & ({ kind: 'hint'; to?: string[] } | { kind: 'noHint' } | { kind: 'lead' | 'hot' | 'burning'; player: string; rank: number })
 
 export type RoomState = {
   type: 'state'

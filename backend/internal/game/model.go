@@ -16,21 +16,43 @@ var wordsFile []byte
 //go:embed secrets.txt
 var secretsFile string
 
+//go:embed riddles.txt
+var riddlesFile string
+
 // Model knows the words and their meaning, as vectors. It is read only, so all
 // the rooms share it.
 type Model struct {
 	words    []string       // the most frequent first
 	exact    map[string]int // index in words
 	folded   map[string]int // same, without accents: the most frequent word wins
+	family   []int          // by index in words, the same for all the forms of a word
 	dims     int
 	vectors  []byte // dims signed bytes per word
 	norms    []float64
 	Secrets  []string // the words worth guessing
 	isSecret []bool   // same, by index in words
+	riddles  map[string]string
 }
 
 // Load reads the words built into the program.
-func Load() (*Model, error) { return parse(wordsFile, secretsFile) }
+func Load() (*Model, error) {
+	m, err := parse(wordsFile, secretsFile)
+	if err != nil {
+		return nil, err
+	}
+	m.riddles = parseRiddles(riddlesFile)
+	return m, nil
+}
+
+func parseRiddles(file string) map[string]string {
+	riddles := map[string]string{}
+	for line := range strings.Lines(file) {
+		if word, riddle, ok := strings.Cut(strings.TrimSpace(line), ": "); ok && !strings.HasPrefix(line, "#") {
+			riddles[word] = riddle
+		}
+	}
+	return riddles
+}
 
 func parse(file []byte, secrets string) (*Model, error) {
 	header, rest, _ := bytes.Cut(file, []byte("\n"))
@@ -38,13 +60,21 @@ func parse(file []byte, secrets string) (*Model, error) {
 	if _, err := fmt.Sscanf(string(header), "%d %d", &n, &dims); err != nil {
 		return nil, fmt.Errorf("header: %w", err)
 	}
-	m := &Model{dims: dims, words: make([]string, n), norms: make([]float64, n), exact: make(map[string]int, n), folded: make(map[string]int, n)}
+	m := &Model{dims: dims, words: make([]string, n), family: make([]int, n), norms: make([]float64, n), exact: make(map[string]int, n), folded: make(map[string]int, n)}
+	families := map[string]int{}
 	for i := range n {
-		word, next, ok := bytes.Cut(rest, []byte("\n"))
+		line, next, ok := bytes.Cut(rest, []byte("\n"))
 		if !ok {
 			return nil, fmt.Errorf("the list of words is cut short")
 		}
-		w := string(word)
+		w, base, other := strings.Cut(string(line), " ")
+		if !other {
+			base = w
+		}
+		if _, ok := families[base]; !ok {
+			families[base] = len(families)
+		}
+		m.family[i] = families[base]
 		m.words[i], m.exact[w], rest = w, i, next
 		if f := fold(w); f != "" {
 			if _, taken := m.folded[f]; !taken {
