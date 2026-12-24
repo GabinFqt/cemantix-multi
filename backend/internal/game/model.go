@@ -19,6 +19,9 @@ var secretsFile string
 //go:embed riddles.txt
 var riddlesFile string
 
+//go:embed links.txt
+var linksFile string
+
 // Model knows the words and their meaning, as vectors. It is read only, so all
 // the rooms share it.
 type Model struct {
@@ -32,6 +35,7 @@ type Model struct {
 	Secrets  []string // the words worth guessing
 	isSecret []bool   // same, by index in words
 	riddles  map[string]string
+	links    map[string]links
 }
 
 // Load reads the words built into the program.
@@ -41,7 +45,8 @@ func Load() (*Model, error) {
 		return nil, err
 	}
 	m.riddles = parseRiddles(riddlesFile)
-	return m, nil
+	m.links, err = m.parseLinks(linksFile)
+	return m, err
 }
 
 func parseRiddles(file string) map[string]string {

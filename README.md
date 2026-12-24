@@ -65,7 +65,7 @@ backend/
 web/src/             l'interface (Preact), un fichier par écran dans screens/
 ```
 
-Les mots à deviner sont dans `backend/internal/game/secrets.txt` : ajoute ou retire ce que tu veux, puis relance. Les devinettes sont dans `riddles.txt`, à côté : un mot sans devinette donne sa première lettre.
+Les mots à deviner sont dans `backend/internal/game/secrets.txt` : ajoute ou retire ce que tu veux, puis relance. Les liens évidents que le modèle ne voit pas (« serveur » et « restaurant ») sont ajoutés à la main dans `links.txt`. Les devinettes sont dans `riddles.txt`, à côté : un mot sans devinette donne sa première lettre.
 
 ## Sources et licences
 

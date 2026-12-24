@@ -230,7 +230,6 @@ ciel: Les Gaulois craignaient qu'il leur tombe sur la tête.
 colline: Trop petite pour l'alpiniste, assez grande pour essouffler.
 désert: On y prêche sans être entendu.
 étoile: On fait un vœu quand elle file.
-été: La cigale a chanté pendant tout celui-là.
 feuille: Elle naît sur l'arbre, ou sort de l'imprimante.
 flamme: Déclarer la sienne demande du courage.
 fleur: On lui arrache les pétales pour savoir s'il nous aime.
@@ -391,7 +390,6 @@ route: Toutes mènent à Rome, sauf erreur de GPS.
 rue: Elle a un nom et des numéros, mais ne répond pas.
 stade: Il chante faux à des milliers de voix.
 théâtre: Trois coups, et on se tait.
-tour: Une dame de fer à Paris, ou un vélo en juillet.
 tunnel: On cherche la lumière au bout.
 université: On y rate ses cours dans un amphi.
 usine: Charlot y serrait des boulons.

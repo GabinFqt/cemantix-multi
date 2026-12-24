@@ -1,6 +1,7 @@
 package game
 
 import (
+	"flag"
 	"slices"
 	"strings"
 	"sync"
@@ -83,6 +84,53 @@ func TestFormsOfAWordShareTheirRank(t *testing.T) {
 	}
 	if m.family[m.exact["porte"]] == m.family[m.exact["porter"]] {
 		t.Error("porte is not porter")
+	}
+}
+
+var allLinks = flag.Bool("links", false, "check the links of every secret")
+
+func TestLinks(t *testing.T) {
+	m := load(t)
+	for secret := range m.links {
+		if !slices.Contains(m.Secrets, secret) {
+			t.Errorf("%s has links but is not in secrets.txt", secret)
+		}
+	}
+	check := func(t *testing.T, secret string) {
+		t.Parallel()
+		l, p := m.links[secret], m.NewPuzzle(secret)
+		best := map[int]Score{}
+		for i := range p.ranks {
+			if s := p.score(i); s.Temp > best[m.family[i]].Temp {
+				best[m.family[i]] = s
+			}
+		}
+		atLeast := func(families []int, low int) {
+			for _, f := range families {
+				if best[f].Rank < low {
+					t.Errorf("%s: %+v is under %d", secret, best[f], low)
+				}
+			}
+		}
+		atLeast(l.strong, 900)
+		atLeast(l.fair, 700)
+		for _, a := range p.Closest {
+			if a.Temp >= 100 || a.Temp < p.Closest[len(p.Closest)-1].Temp {
+				t.Errorf("%s: the degrees must follow the ranks: %+v", secret, p.Closest)
+			}
+		}
+	}
+	step := 12 // all of them would be slow with -race: test.sh does it apart
+	if *allLinks {
+		step = 1
+	}
+	for i := 0; i < len(m.Secrets); i += step {
+		t.Run(m.Secrets[i], func(t *testing.T) { check(t, m.Secrets[i]) })
+	}
+	for _, file := range []string{"xqzt: chat", "chat: xqzt", "chat: chats", "chat: chien / chiens", "chat: chien\nchat: souris"} {
+		if _, err := m.parseLinks(file); err == nil {
+			t.Errorf("%q must be refused", file)
+		}
 	}
 }
 

@@ -29,7 +29,8 @@ type Puzzle struct {
 
 	model  *Model
 	secret int
-	ranks  map[int]int // by index of the word, without rank 0
+	ranks  map[int]int     // by index of the word, without rank 0
+	raised map[int]float64 // degrees added to a family of words by links.txt
 	// Closest holds the words nearest to the secret, for the end of the game.
 	Closest []Score
 }
@@ -48,9 +49,27 @@ func (m *Model) NewPuzzle(secret string) *Puzzle {
 		all[i] = near{i, m.temp(i, p.secret)}
 	}
 	all[p.secret].temp = math.Inf(1) // first, whatever the rounding
-	slices.SortFunc(all, func(a, b near) int {
-		return cmp.Or(cmp.Compare(b.temp, a.temp), cmp.Compare(a.word, b.word))
-	})
+	sort := func() {
+		slices.SortFunc(all, func(a, b near) int {
+			return cmp.Or(cmp.Compare(b.temp, a.temp), cmp.Compare(a.word, b.word))
+		})
+	}
+	sort()
+	if l, ok := m.links[secret]; ok {
+		// The best degrees of each family, the closest first.
+		best, order := map[int]float64{}, []float64{}
+		for _, w := range all[1:] {
+			if f := m.family[w.word]; best[f] == 0 {
+				best[f] = w.temp
+				order = append(order, w.temp)
+			}
+		}
+		p.raised = l.raise(best, order)
+		for i := range all[1:] {
+			all[i+1].temp += p.raised[m.family[all[i+1].word]]
+		}
+		sort()
+	}
 	p.ranks[p.secret] = Found
 	next, families := Found-1, map[int]int{}
 	for _, w := range all[1:] {
@@ -90,6 +109,6 @@ func (p *Puzzle) Try(typed string) (Score, bool) {
 }
 
 func (p *Puzzle) score(i int) Score {
-	temp := math.Round(100*p.model.temp(i, p.secret)) / 100
+	temp := math.Round(100*(p.model.temp(i, p.secret)+p.raised[p.model.family[i]])) / 100
 	return Score{p.model.words[i], temp, p.ranks[i]}
 }
