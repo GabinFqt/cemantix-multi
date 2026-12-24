@@ -1,0 +1,14 @@
+services:
+  cemantix:
+    build: .
+    container_name: cemantix-multi
+    ports:
+      - "127.0.0.1:5556:5556" # localhost seulement, Nginx fait le reste
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    pids_limit: 200
+    logging:
+      options: { max-size: 5m, max-file: "2" }
