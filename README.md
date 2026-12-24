@@ -5,6 +5,7 @@ Un mot secret, tout le monde cherche en même temps. Plus ton mot a un sens proc
 Pour jouer : <https://cemantix.gab1.fr>
 
 - De 1 à 12 joueurs, sur téléphone ou sur ordinateur, sans compte ni installation.
+- Le jeu propose de s'installer sur l'écran d'accueil du téléphone (en HTTPS seulement).
 - Un joueur crée un salon à 4 chiffres, les autres scannent le QR code ou tapent le code.
 - Pendant la partie, chacun voit où en sont les autres, mais pas leurs mots. Les exploits sont annoncés en direct.
 - Des indices tombent pour tout le monde en même temps : un mot tiède, un mot chaud, le nombre de lettres, puis la première lettre. Toutes les 3 minutes, toutes les 90 secondes ou jamais, au choix du créateur du salon.

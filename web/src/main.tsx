@@ -44,5 +44,8 @@ function App() {
   )
 }
 
+// A new invitation opened in the installed app only changes the hash.
+window.addEventListener('hashchange', () => location.reload())
+
 resume()
 render(<App />, document.getElementById('app')!)

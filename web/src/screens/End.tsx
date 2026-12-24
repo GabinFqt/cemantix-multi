@@ -2,6 +2,7 @@ import type { Award, RoomState } from '../net/protocol'
 import { isHost, leave, send } from '../store'
 import { degrees, duration, plural } from '../text'
 import { Badge, BigButton, IconButton } from '../ui/bits'
+import { Install } from '../ui/Install'
 
 function describe(a: Award): [title: string, reason: string] {
   switch (a.kind) {
@@ -48,6 +49,7 @@ export function End({ room }: { room: RoomState }) {
             )
           })}
         </ul>
+        <Install />
         {result.awards.length > 0 && (
           <>
             <h2>Les titres</h2>

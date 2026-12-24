@@ -4,6 +4,7 @@ import { HEAT_COLORS } from '../heat'
 import type { JoinError } from '../net/connection'
 import { invitedTo, play, savedName } from '../store'
 import { BigButton, IconButton } from '../ui/bits'
+import { Install } from '../ui/Install'
 
 const ERRORS: Record<JoinError, string> = {
   notFound: 'Aucun salon avec ce code.',
@@ -59,6 +60,7 @@ export function Home() {
                 onInput={(e) => setCode((e.currentTarget.value = e.currentTarget.value.replace(/\D/g, '')))} />
               <IconButton icon="go" type="submit" label="Rejoindre" disabled={busy || code.length !== 4} />
             </form>
+            <Install />
           </>
         )}
       </div>
