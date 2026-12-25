@@ -39,7 +39,7 @@ Ensuite, `./deploy.sh` met à jour. Les salons sont gardés en mémoire : une mi
 ## Lire un score
 
 - **La température** : la proximité de sens entre ton mot et le mot secret, sur 100°.
-- **Le ‰** : le rang parmi les 1000 mots les plus proches. 999 ‰ est le plus proche de tous, 1000 ‰ le mot lui-même. Toutes les formes d'un mot (pluriel, féminin, conjugaison) ont le même rang.
+- **Le ‰** : le rang parmi les 1000 mots les plus proches. 999 ‰ est le plus proche de tous, 1000 ‰ le mot lui-même. Toutes les formes d'un mot (pluriel, féminin, conjugaison) ont le même rang et la même température : ceux de la forme la plus proche.
 
 ## Vérifier
 

@@ -45,16 +45,23 @@ func TestRanks(t *testing.T) {
 	if s := try(t, p, "chat"); s.Rank != Found || s.Temp != 100 {
 		t.Errorf("the secret itself scores %+v", s)
 	}
-	used := map[int]bool{}
-	for _, rank := range p.ranks {
-		used[rank] = true
+	used, temps := map[int]bool{}, [Found + 1]float64{}
+	for i, rank := range p.ranks {
+		s := p.score(i)
+		if used[rank] && s.Temp != temps[rank] {
+			t.Errorf("%+v does not have the degrees of its rank, %v", s, temps[rank])
+		}
+		used[rank], temps[rank] = true, s.Temp
+	}
+	if !slices.IsSorted(temps[1:]) {
+		t.Error("the degrees must follow the ranks")
 	}
 	if len(used) != Found || used[0] || len(p.Closest) != closest {
 		t.Errorf("%d ranks, closest %+v", len(used), p.Closest)
 	}
 }
 
-func TestFormsOfAWordShareTheirRank(t *testing.T) {
+func TestFormsOfAWordShareTheirScore(t *testing.T) {
 	m := load(t)
 	for secret, forms := range map[string][]string{
 		"musique": {"musical", "musicale", "musicaux", "musicales"},
@@ -64,7 +71,7 @@ func TestFormsOfAWordShareTheirRank(t *testing.T) {
 		p := m.NewPuzzle(secret)
 		want := try(t, p, forms[0])
 		for _, form := range forms[1:] {
-			if s := try(t, p, form); s.Rank != want.Rank || s.Rank == 0 || s.Temp == want.Temp {
+			if s := try(t, p, form); s.Rank != want.Rank || s.Rank == 0 || s.Temp != want.Temp {
 				t.Errorf("%s: %+v and %+v", secret, want, s)
 			}
 		}

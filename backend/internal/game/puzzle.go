@@ -9,8 +9,8 @@ import (
 const (
 	// Found is the rank of the secret word. The closest other word has rank 999,
 	// and so on down to 1. Rank 0 is for all the words that are further away.
-	// All the forms of a word (plural, feminine, conjugation) share the rank of
-	// the closest one.
+	// All the forms of a word (plural, feminine, conjugation) share the rank and
+	// the degrees of the closest one.
 	Found = 1000
 
 	maxLetters = 30
@@ -30,7 +30,7 @@ type Puzzle struct {
 	model  *Model
 	secret int
 	ranks  map[int]int     // by index of the word, without rank 0
-	raised map[int]float64 // degrees added to a family of words by links.txt
+	temps  map[int]float64 // degrees of each ranked family of words
 	// Closest holds the words nearest to the secret, for the end of the game.
 	Closest []Score
 }
@@ -39,7 +39,7 @@ const closest = 12
 
 // NewPuzzle ranks the words around secret, which must be a word of the model.
 func (m *Model) NewPuzzle(secret string) *Puzzle {
-	p := &Puzzle{Secret: secret, model: m, secret: m.exact[secret], ranks: map[int]int{}}
+	p := &Puzzle{Secret: secret, model: m, secret: m.exact[secret], ranks: map[int]int{}, temps: map[int]float64{}}
 	type near struct {
 		word int
 		temp float64
@@ -64,9 +64,9 @@ func (m *Model) NewPuzzle(secret string) *Puzzle {
 				order = append(order, w.temp)
 			}
 		}
-		p.raised = l.raise(best, order)
+		raised := l.raise(best, order)
 		for i := range all[1:] {
-			all[i+1].temp += p.raised[m.family[all[i+1].word]]
+			all[i+1].temp += raised[m.family[all[i+1].word]]
 		}
 		sort()
 	}
@@ -80,7 +80,7 @@ func (m *Model) NewPuzzle(secret string) *Puzzle {
 				continue // still looking for other forms of the ranked words
 			}
 			rank, next = next, next-1
-			families[family] = rank
+			families[family], p.temps[family] = rank, w.temp
 		}
 		p.ranks[w.word] = rank
 		if !seen && family != m.family[p.secret] && len(p.Closest) < closest {
@@ -109,6 +109,9 @@ func (p *Puzzle) Try(typed string) (Score, bool) {
 }
 
 func (p *Puzzle) score(i int) Score {
-	temp := math.Round(100*(p.model.temp(i, p.secret)+p.raised[p.model.family[i]])) / 100
-	return Score{p.model.words[i], temp, p.ranks[i]}
+	temp, ranked := p.temps[p.model.family[i]]
+	if !ranked || i == p.secret {
+		temp = p.model.temp(i, p.secret)
+	}
+	return Score{p.model.words[i], math.Round(100*temp) / 100, p.ranks[i]}
 }
